@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+ 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="بقالتي - متجر بقالة أونلاين، طلبك يصل على واتساب، توصيل سريع، دفعات متعددة">
+  <meta name="keywords" content="بقالة، متجر بقالة، طلب واتساب، توصيل بقالة، شراء أونلاين، أرز، زيت، حليب، سكر، شاي">
+  <meta name="author" content="بقالتي">
+  <meta name="theme-color" content="#0d9488">
+  <meta property="og:title" content="بقالتي - طلبك على الواتساب">
+  <meta property="og:description" content="متجر بقالة أونلاين، طلبك يصل على واتساب، توصيل سريع">
+  <meta property="og:type" content="website">
+  <title>بقالتي - طلبك على الواتساب | متجر بقالة أونلاين</title>
+  <link rel="stylesheet" href="er.css">
+  <link rel="shortcut icon" href="we.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+</head>
+<body>
+  
+  <!-- الشريط العلوي -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-bar-item">📞 0563314727</span>
+        <span class="top-bar-item">✉️ omarelaraby917@gmail.com</span>
+        <span class="top-bar-item">🕐 توصيل من 8 ص - 10 م</span>
+      </div>
+      <div class="top-bar-right">
+        <span class="top-bar-item">توصيل مجاني للطلبات فوق 100 ر.س</span>
+      </div>
+    </div>
+  </div>
+
+                <!-- الهيدر الرئيسي -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" id="logo-link">
+        <img src="we.png" alt="بقالتي - شعار الموقع" class="logo-img">
+        <span class="logo-text">بقالتي</span>
+      </a>
+   </a>
+      <div class="header-search" id="header-search-wrap">
+        <input type="search" id="product-search" class="search-input" placeholder="ابحث عن منتج (أرز، زيت، حليب...)">
+        <button type="button" class="search-btn" id="search-btn" aria-label="بحث">🔍</button>
+      </div>
+      <nav class="nav">
+        <button type="button" class="nav-btn" data-page="home">الرئيسية</button>
+        <button type="button" class="nav-btn active" data-page="products">المنتجات</button>
+        <button type="button" class="nav-btn" data-page="cart">
+          السلة <span id="cart-count" class="badge">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-page="about">من نحن</button>
+        <button type="button" class="nav-btn" data-page="contact">تواصل</button>
+        <button type="button" class="nav-btn" data-page="faq">الأسئلة</button>
+      </nav>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="القائمة">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+      <button type="button" class="nav-btn" data-page="home">الرئيسية</button>
+      <button type="button" class="nav-btn" data-page="products">المنتجات</button>
+      <button type="button" class="nav-btn" data-page="cart">السلة <span id="cart-count-mobile" class="badge">0</span></button>
+      <button type="button" class="nav-btn" data-page="about">من نحن</button>
+      <button type="button" class="nav-btn" data-page="contact">تواصل</button>
+      <button type="button" class="nav-btn" data-page="faq">الأسئلة</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- صفحة الرئيسية -->
+    <section id="home-page" class="page">
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <h1 class="hero-title">بقالتك أونلاين<br>طلبك يصل على واتساب</h1>
+            <p class="hero-desc">اختر منتجاتك، املأ بياناتك، وأرسل الطلب على واتساب. توصيل سريع وطرق دفع متعددة.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-goto="products">تسوق الآن</button>
+              <button type="button" class="btn btn-outline btn-lg" data-goto="cart">عرض السلة</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-emoji">🛒🥛🍞🥚</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories-preview">
+        <div class="container">
+          <h2 class="section-title">تصفح حسب الفئة</h2>
+          <div class="categories-grid" id="home-categories"></div>
+        </div>
+      </section>
+
+      <section class="offers">
+        <div class="container">
+          <h2 class="section-title">عروض الأسبوع</h2>
+          <div class="offers-slider" id="offers-slider"></div>
+        </div>
+      </section>
+
+      <section class="how-it-works">
+        <div class="container">
+          <h2 class="section-title">كيف تطلب؟</h2>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <h3>اختر المنتجات</h3>
+              <p>تصفح المتجر وأضف ما تحتاجه للسلة</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <h3>املأ بياناتك</h3>
+              <p>الاسم، الجوال، والعنوان للتوصيل</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <h3>أرسل على واتساب</h3>
+              <p>اضغط إرسال الطلب لفتح واتساب مع تفاصيل طلبك</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">4</span>
+              <h3>استلم طلبك</h3>
+              <p>نوصل لك في الوقت المحدد</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="testimonials">
+        <div class="container">
+          <h2 class="section-title">آراء العملاء</h2>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <p class="testimonial-text">خدمة ممتازة والطلب يصل على واتساب بسرعة. أنصح بالتعامل معهم.</p>
+              <span class="testimonial-author">— أحمد م.</span>
+            </div>
+            <div class="testimonial-card">
+              <p class="testimonial-text">توصيل سريع وأسعار مناسبة. الطلب كان كامل بدون نقص.</p>
+              <span class="testimonial-author">— فاطمة ع.</span>
+            </div>
+            <div class="testimonial-card">
+              <p class="testimonial-text">سهل جداً الت ordering من الموقع وإرساله على واتساب. شكراً بقالتي.</p>
+              <span class="testimonial-author">— محمد س.</span>
+            </div>
+            <div class="testimonial-card">
+              <p class="testimonial-text">جودة المنتجات ممتازة والأسعار مناسبة. التوصيل في الموعد.</p>
+              <span class="testimonial-author">— نورة أ.</span>
+            </div>
+            <div class="testimonial-card">
+              <p class="testimonial-text">أطلب أسبوعياً عبر واتساب ولا أتعب نفسي بالذهاب للسوق.</p>
+              <span class="testimonial-author">— خالد ر.</span>
+            </div>
+            <div class="testimonial-card">
+              <p class="testimonial-text">دفعت عند الاستلام وكان كل شيء منظم. شكراً للفريق.</p>
+              <span class="testimonial-author">— سارة م.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-us" aria-labelledby="why-us-title">
+        <div class="container">
+          <h2 id="why-us-title" class="section-title">لماذا بقالتي؟</h2>
+          <div class="why-us-grid">
+            <div class="why-us-card">
+              <span class="why-us-icon">🚚</span>
+              <h3>توصيل سريع</h3>
+              <p>نوصل طلبك في الوقت المحدد دون تأخير</p>
+            </div>
+            <div class="why-us-card">
+              <span class="why-us-icon">💬</span>
+              <h3>طلب على واتساب</h3>
+              <p>أرسل طلبك بضغطة زر واتساب وتواصل معنا مباشرة</p>
+            </div>
+            <div class="why-us-card">
+              <span class="why-us-icon">💳</span>
+              <h3>طرق دفع متعددة</h3>
+              <p>دفع أونلاين، واتساب، أو عند الاستلام</p>
+            </div>
+            <div class="why-us-card">
+              <span class="why-us-icon">✅</span>
+              <h3>جودة مضمونة</h3>
+              <p>منتجات طازجة ومختارة بعناية</p>
+            </div>
+            <div class="why-us-card">
+              <span class="why-us-icon">🛡️</span>
+              <h3>دعم متواصل</h3>
+              <p>فريق دعم على واتساب لمساعدتك</p>
+            </div>
+            <div class="why-us-card">
+              <span class="why-us-icon">💰</span>
+              <h3>عروض أسبوعية</h3>
+              <p>خصومات وعروض على منتجات مختارة</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- صفحة المنتجات -->
+    <section id="products-page" class="page active">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <ol class="breadcrumb-list">
+            <li class="breadcrumb-item"><a href="#" data-goto="home">الرئيسية</a></li>
+            <li class="breadcrumb-item" aria-current="page">المنتجات</li>
+          </ol>
+        </nav>
+        <div class="products-page-header">
+          <h2 class="section-title">جميع المنتجات</h2>
+          <div class="products-toolbar">
+            <div class="search-wrap-inline">
+              <input type="search" id="product-search-page" class="search-input" placeholder="ابحث عن منتج">
+              <button type="button" class="search-btn" id="search-btn-page">🔍</button>
+            </div>
+            <div class="filter-group">
+              <label for="category-filter">الفئة:</label>
+              <select id="category-filter" class="filter-select">
+                <option value="">الكل</option>
+                <option value="مؤن">مؤن</option>
+                <option value="ألبان">ألبان</option>
+                <option value="معلبات">معلبات</option>
+                <option value="حبوب">حبوب</option>
+                <option value="مكسرات وحلويات">مكسرات وحلويات</option>
+                <option value="منظفات">منظفات</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="sort-filter">ترتيب:</label>
+              <select id="sort-filter" class="filter-select">
+                <option value="default">الافتراضي</option>
+                <option value="price-asc">السعر: من الأقل</option>
+                <option value="price-desc">السعر: من الأعلى</option>
+                <option value="name">الاسم أ-ي</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+        <div id="no-products-msg" class="no-products-msg hidden">لا توجد منتجات تطابق البحث.</div>
+        <div class="products-footer-note">
+          <p>جميع الأسعار تشمل الضريبة. التوصيل حسب المنطقة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة السلة والطلب -->
+    <section id="cart-page" class="page">
+      <div class="container">
+        <h2 class="section-title">سلة المشتريات</h2>
+        <div id="cart-empty" class="cart-empty">
+          <div class="cart-empty-icon">🛒</div>
+          <p>السلة فارغة. أضف منتجات من المتجر.</p>
+          <button type="button" class="btn btn-primary" data-goto="products">تسوق الآن</button>
+        </div>
+        <div id="cart-content" class="cart-content hidden">
+          <div class="cart-items" id="cart-items"></div>
+          <div class="cart-summary">
+            <div class="summary-row">
+              <span>المجموع الفرعي:</span>
+              <span id="cart-subtotal">0 ر.س</span>
+            </div>
+            <div class="summary-row coupon-row">
+              <label for="coupon-input">كود الخصم:</label>
+              <div class="coupon-input-wrap">
+                <input type="text" id="coupon-input" placeholder="أدخل الكود">
+                <button type="button" id="apply-coupon" class="btn btn-small">تطبيق</button>
+              </div>
+            </div>
+            <div class="summary-row discount-row hidden" id="discount-row">
+              <span>الخصم:</span>
+              <span id="cart-discount">0 ر.س</span>
+            </div>
+            <div class="summary-row total-row">
+              <span>الإجمالي:</span>
+              <span id="cart-total">0 ر.س</span>
+            </div>
+          </div>
+          <div class="customer-info">
+            <h3>معلومات التوصيل</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="customer-name">الاسم الكامل</label>
+                <input type="text" id="customer-name" placeholder="اسمك الكامل" required>
+                <span class="form-error" id="error-name"></span>
+              </div>
+              <div class="form-group">
+                <label for="customer-phone">رقم الجوال (واتساب)</label>
+                <input type="tel" id="customer-phone" placeholder="05xxxxxxxx" required>
+                <span class="form-error" id="error-phone"></span>
+              </div>
+              <div class="form-group full-width">
+                <label for="customer-address">عنوان التوصيل</label>
+                <input type="text" id="customer-address" placeholder="الحي، الشارع، رقم المنزل" required>
+                <span class="form-error" id="error-address"></span>
+              </div>
+              <div class="form-group full-width">
+                <label for="customer-notes">ملاحظات (اختياري)</label>
+                <textarea id="customer-notes" rows="2" placeholder="أي ملاحظات للطلب أو التوصيل"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="payment-section">
+            <h3>طريقة الدفع</h3>
+            <div class="payment-methods">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="whatsapp" checked>
+                <span class="payment-box">
+                  <span class="payment-icon">💬</span>
+                  <span>إرسال الطلب على واتساب</span>
+                  <small>نرسل لك تفاصيل الطلب والدفع عبر واتساب</small>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="payment-link">
+                <span class="payment-box">
+                  <span class="payment-icon">🔗</span>
+                  <span>الدفع أونلاين</span>
+                  <small>الانتقال لموقع الدفع الإلكتروني</small>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cash">
+                <span class="payment-box">
+                  <span class="payment-icon">💵</span>
+                  <span>الدفع عند الاستلام</span>
+                  <small>نقداً عند توصيل الطلب</small>
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="order-actions">
+            <button type="button" id="btn-whatsapp" class="btn btn-whatsapp">
+              إرسال الطلب على واتساب
+            </button>
+            <button type="button" id="btn-payment-link" class="btn btn-payment-link hidden">
+              الذهاب لموقع الدفع
+            </button>
+            <button type="button" class="btn btn-secondary" data-goto="products">إضافة المزيد</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة من نحن -->
+    <section id="about-page" class="page">
+      <div class="container">
+        <h2 class="section-title">من نحن</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p><strong>بقالتي</strong> منصة تسوق بقالة أونلاين تهدف إلى توفير وقتك وجهدك. نقدم تشكيلة من المنتجات الأساسية مع إمكانية إرسال الطلب مباشرة عبر واتساب واختيار طريقة الدفع المناسبة.</p>
+            <p>نلتزم بتوصيل طلباتك في الوقت المحدد وبجودة عالية. فريقنا جاهز لخدمتك على رقم الواتساب الموجود في الموقع.</p>
+            <h3>قيمنا</h3>
+            <ul class="about-list">
+              <li>جودة المنتجات وضمان سلامتها</li>
+              <li>توصيل سريع وموثوق</li>
+              <li>دعم العملاء عبر واتساب</li>
+              <li>طرق دفع متعددة تناسب الجميع</li>
+            </ul>
+          </div>
+          <div class="about-stats">
+            <div class="stat-box">
+              <span class="stat-num" id="stat-products">20+</span>
+              <span class="stat-label">منتج</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">24/7</span>
+              <span class="stat-label">طلبات واتساب</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">رضا العملاء</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة تواصل -->
+    <section id="contact-page" class="page">
+      <div class="container">
+        <h2 class="section-title">تواصل معنا</h2>
+        <div class="contact-layout">
+          <div class="contact-info-box">
+            <h3>معلومات الاتصال</h3>
+            <ul class="contact-list">
+              <li><strong>واتساب:</strong> <a href="#" id="contact-whatsapp-link">0501234567</a></li>
+              <li><strong>الهاتف:</strong> 0501234567</li>
+              <li><strong>البريد:</strong> omarelaraby917@gmail.com</li>
+              <li><strong>ساعات العمل:</strong> 8 ص - 10 م</li>
+            </ul>
+            <p class="contact-note">للطلبات ننصح باستخدام زر "إرسال الطلب على واتساب" من صفحة السلة.</p>
+          </div>
+          <div class="contact-form-box">
+            <h3>أرسل رسالة</h3>
+            <form id="contact-form" class="contact-form">
+              <div class="form-group">
+                <label for="contact-name">الاسم</label>
+                <input type="text" id="contact-name" placeholder="اسمك الكامل" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">البريد الإلكتروني</label>
+                <input type="email" id="contact-email" placeholder="بريدك للرد عليك" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-phone">رقم الجوال (اختياري)</label>
+                <input type="tel" id="contact-phone" placeholder="05xxxxxxxx">
+              </div>
+              <div class="form-group">
+                <label for="contact-message">الرسالة</label>
+                <textarea id="contact-message" rows="4" placeholder="اكتب رسالتك هنا..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+              <p class="form-note">سيتم فتح برنامج البريد لإرسال رسالتك</p>
+            </form>
+            <form id="contact-form" class="contact-form" action="https://formsubmit.co/omarelaraby917@gmail.com" method="POST">
+              <!-- غيّر YOUR_EMAIL@gmail.com إلى بريدك الحقيقي -->
+              <input type="hidden" name="_subject" value="رسالة جديدة من موقع بقالتي">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_next" value="">
+              <div class="form-group">
+                <label for="contact-name">الاسم</label>
+                <input type="text" id="contact-name" name="name" placeholder="اسمك الكامل" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">البريد الإلكتروني</label>
+                <input type="email" id="contact-email" name="email" placeholder="بريدك للرد عليك" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-phone">رقم الجوال (اختياري)</label>
+                <input type="tel" id="contact-phone" name="phone" placeholder="05xxxxxxxx">
+              </div>
+              <div class="form-group">
+                <label for="contact-message">الرسالة</label>
+                <textarea id="contact-message" name="message" rows="4" placeholder="اكتب رسالتك هنا..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+              <p class="form-note">سنرد عليك في أقرب وقت على بريدك الإلكتروني</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة الأسئلة الشائعة -->
+    <section id="faq-page" class="page">
+      <div class="container">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <div class="accordion" id="faq-accordion">
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="1">
+              كيف أضع طلباً؟
+            </button>
+            <div class="accordion-body" id="accordion-body-1">
+              <p>اختر المنتجات من صفحة المنتجات وأضفها للسلة، ثم اذهب للسلة واملأ بياناتك (الاسم، الجوال، العنوان) واختر طريقة الدفع، واضغط "إرسال الطلب على واتساب" لفتح واتساب مع تفاصيل طلبك.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="2">
+              ما طرق الدفع المتاحة؟
+            </button>
+            <div class="accordion-body" id="accordion-body-2">
+              <p>إرسال الطلب على واتساب (نتواصل معك لتفاصيل الدفع)، الدفع أونلاين عبر رابط موقع الدفع، أو الدفع نقداً عند الاستلام.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="3">
+              هل التوصيل مجاني؟
+            </button>
+            <div class="accordion-body" id="accordion-body-3">
+              <p>توصيل مجاني للطلبات فوق 100 ر.س. للطلبات الأقل قد تطبق رسوم توصيل حسب المنطقة.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="4">
+              كيف أتتبع طلبي؟
+            </button>
+            <div class="accordion-body" id="accordion-body-4">
+              <p>بعد إرسال الطلب على واتساب سيتواصل معك الفريق على نفس الرقم لتأكيد الطلب وإعلامك بموعد التوصيل.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="5">
+              هل يمكنني تعديل الطلب بعد الإرسال؟
+            </button>
+            <div class="accordion-body" id="accordion-body-5">
+              <p>نعم، تواصل معنا على واتساب فوراً بعد الإرسال لتعديل أو إلغاء الطلب قبل التحضير.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="6">
+              ما الحد الأدنى للطلب؟
+            </button>
+            <div class="accordion-body" id="accordion-body-6">
+              <p>لا يوجد حد أدنى للطلب. يمكنك الطلب بأي كمية تناسبك.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="7">
+              هل الأسعار تشمل الضريبة؟
+            </button>
+            <div class="accordion-body" id="accordion-body-7">
+              <p>نعم، جميع الأسعار المعروضة تشمل ضريبة القيمة المضافة.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="8">
+              كيف أستخدم كود الخصم؟
+            </button>
+            <div class="accordion-body" id="accordion-body-8">
+              <p>في صفحة السلة أدخل الكود في حقل "كود الخصم" واضغط "تطبيق". إذا كان الكود صالحاً سيُخصم من الإجمالي.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="9">
+              ما أوقات التوصيل؟
+            </button>
+            <div class="accordion-body" id="accordion-body-9">
+              <p>نوصل يومياً من 8 صباحاً حتى 10 مساءً. يمكنك تحديد وقت مفضل في ملاحظات الطلب وسنحاول الالتزام به.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="10">
+              هل تقدمون فواتير؟
+            </button>
+            <div class="accordion-body" id="accordion-body-10">
+              <p>نعم، يمكن طلب الفاتورة عبر واتساب بعد إتمام الطلب أو عند الاستلام.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="11">
+              ماذا لو كان منتج غير متوفر؟
+            </button>
+            <div class="accordion-body" id="accordion-body-11">
+              <p>سنخبرك عبر واتساب بأي بديل أو استرداد قيمة المنتج غير المتوفر.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="12">
+              هل يمكن الطلب لشخص آخر؟
+            </button>
+            <div class="accordion-body" id="accordion-body-12">
+              <p>نعم، اكتب اسم المستلم وعنوانه في بيانات التوصيل أو في الملاحظات.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="13">
+              كيف أتأكد أن طلبي وصل؟
+            </button>
+            <div class="accordion-body" id="accordion-body-13">
+              <p>بعد إرسال الطلب على واتساب سيتواصل معك الفريق لتأكيد الطلب وإعلامك بموعد التوصيل.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="14">
+              هل توجد رسوم إضافية؟
+            </button>
+            <div class="accordion-body" id="accordion-body-14">
+              <p>الأسعار المعروضة نهائية. قد تطبق رسوم توصيل للطلبات تحت 100 ر.س حسب المنطقة.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="15">
+              هل يمكن إرجاع منتج؟
+            </button>
+            <div class="accordion-body" id="accordion-body-15">
+              <p>في حال وجود عيب أو خطأ في الطلب تواصل معنا خلال 24 ساعة عبر واتساب لمعالجة الأمر.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم مناطق التوصيل -->
+    <section class="delivery-zones" aria-labelledby="delivery-title">
+      <div class="container">
+        <h2 id="delivery-title" class="section-title">مناطق التوصيل</h2>
+        <div class="zones-grid">
+          <div class="zone-card">
+            <span class="zone-icon">📍</span>
+            <h3>المنطقة الوسطى</h3>
+            <p>توصيل خلال 2-4 ساعات للطلبات قبل 6 مساءً</p>
+          </div>
+          <div class="zone-card">
+            <span class="zone-icon">📍</span>
+            <h3>الأحياء القريبة</h3>
+            <p>توصيل سريع خلال 1-2 ساعة في أوقات الذروة</p>
+          </div>
+          <div class="zone-card">
+            <span class="zone-icon">📍</span>
+            <h3>باقي المناطق</h3>
+            <p>توصيل خلال 4-6 ساعات حسب الطلب</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الشروط والأحكام (ملخص) -->
+    <section class="terms-preview" aria-labelledby="terms-title">
+      <div class="container">
+        <h2 id="terms-title" class="section-title">الشروط والأحكام (ملخص)</h2>
+        <div class="terms-content">
+          <p>باستخدامك موقع بقالتي فإنك توافق على الشروط التالية: الطلبات تُرسل عبر واتساب وتخضع للتأكيد من فريقنا. الأسعار قابلة للتغيير دون إشعار مسبق. نحتفظ بحق رفض أو إلغاء أي طلب. التوصيل حسب توفر المنتجات والمنطقة. للاستفسارات تواصل معنا على واتساب.</p>
+          <h3>ملخص سياسة الخصوصية</h3>
+          <p>نحترم خصوصيتك. بياناتك (الاسم، الجوال، العنوان) تُستخدم فقط لمعالجة الطلبات والتواصل معك. لا نشارك بياناتك مع أطراف ثالثة لأغراض تسويقية. عند إرسال الطلب على واتساب فإن المحادثة تخضع لسياسة خصوصية واتساب.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- قائمة منتجات (للمحركات والوصول) -->
+    <section class="products-seo-list" aria-hidden="true">
+      <div class="container">
+        <h2 class="sr-only">قائمة المنتجات المتوفرة</h2>
+        <ul class="seo-products">
+          <li>أرز بسمتي - 18 ر.س</li>
+          <li>زيت نباتي - 22 ر.س</li>
+          <li>سكر - 12 ر.س</li>
+          <li>شاي أحمر - 15 ر.س</li>
+          <li>حليب طازج - 8 ر.س</li>
+          <li>بيض (30 حبة) - 25 ر.س</li>
+          <li>خبز عربي - 4 ر.س</li>
+          <li>جبنة بيضاء - 14 ر.س</li>
+          <li>لبن - 5 ر.س</li>
+          <li>معجون طماطم - 6 ر.س</li>
+          <li>فول مدشوش - 10 ر.س</li>
+          <li>عدس - 9 ر.س</li>
+          <li>معكرونة - 7 ر.س</li>
+          <li>دقيق - 11 ر.س</li>
+          <li>عسل - 35 ر.س</li>
+          <li>زيتون - 20 ر.س</li>
+          <li>مربى - 16 ر.س</li>
+          <li>تمر - 28 ر.س</li>
+          <li>مكسرات - 40 ر.س</li>
+          <li>مناديل - 10 ر.س</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- قسم نصائح التوفير -->
+    <section class="tips-section" aria-labelledby="tips-title">
+      <div class="container">
+        <h2 id="tips-title" class="section-title">نصائح للتوفير</h2>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <span class="tip-icon">💰</span>
+            <h3>استخدم كود الخصم</h3>
+            <p>أدخل كود الخصم في صفحة السلة للحصول على خصم على طلبك. تابع عروضنا على واتساب.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-icon">🛒</span>
+            <h3>اطلب بكميات أكبر</h3>
+            <p>الطلب بكميات مناسبة يقلل عدد التوصيلات ويساعدك على التوفير مع الوقت.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-icon">📱</span>
+            <h3>تابع العروض</h3>
+            <p>نعلن عن عروض أسبوعية على واتساب. تواصل معنا لمعرفة آخر العروض.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الأسئلة الإضافية -->
+    <section class="extra-faq" aria-labelledby="extra-faq-title">
+      <div class="container">
+        <h2 id="extra-faq-title" class="section-title">المزيد من الأسئلة</h2>
+        <div class="accordion" id="extra-faq-accordion">
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="20">
+              هل يمكن الطلب لأكثر من عنوان؟
+            </button>
+            <div class="accordion-body" id="accordion-body-20">
+              <p>نعم، يمكنك إرسال أكثر من طلب ببيانات مختلفة. كل طلب يُرسل برسالة واتساب منفصلة.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="21">
+              ما مدة صلاحية المنتجات؟
+            </button>
+            <div class="accordion-body" id="accordion-body-21">
+              <p>جميع المنتجات ذات صلاحية مناسبة. المنتجات سريعة التلف (حليب، بيض، لبن) نوصّلها طازجة في نفس اليوم أو حسب الطلب.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="22">
+              هل تقدمون هدايا أو بطاقات؟
+            </button>
+            <div class="accordion-body" id="accordion-body-22">
+              <p>يمكن طلب هدايا أو تعبئة خاصة عبر واتساب. نوضح التفاصيل معك عند الطلب.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="23">
+              كيف أتأكد من استلام الطلب الصحيح؟
+            </button>
+            <div class="accordion-body" id="accordion-body-23">
+              <p>رسالة واتساب تحتوي تفاصيل طلبك. تأكد من مطابقة الطلب عند الاستلام. في حال أي خطأ تواصل معنا فوراً.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false" data-accordion="24">
+              هل يمكن الطلب في أي وقت؟
+            </button>
+            <div class="accordion-body" id="accordion-body-24">
+              <p>الموقع متاح 24/7. الطلبات تُعالج خلال أوقات العمل (8 ص - 10 م). الطلبات المرسلة ليلاً تُعالج في صباح اليوم التالي.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تفاصيل المنتج (مودال) -->
+  <div class="modal-overlay hidden" id="product-modal-overlay">
+    <div class="modal" id="product-modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <button type="button" class="modal-close" id="modal-close" aria-label="إغلاق">×</button>
+      <div class="modal-body" id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- حاوية الإشعارات (توست) -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- زر العودة للأعلى -->
+  <button type="button" class="back-to-top hidden" id="back-to-top" aria-label="العودة للأعلى">↑</button>
+
+  <!-- الفوتر -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <svg class="footer-logo-svg" viewBox="0 0 200 50" width="120" height="35">
+              <defs>
+                <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#0d9488"/>
+                  <stop offset="100%" style="stop-color:#0f766e"/>
+                </linearGradient>
+              </defs>
+              <circle cx="25" cy="25" r="22" fill="url(#footerLogoGrad)"/>
+              <g fill="white" transform="translate(12, 12)">
+                <path d="M2 2h3l1 3h15l-2 8H8l-1 4h13v2H6l1-6 2-8H2V2z"/>
+                <circle cx="9" cy="22" r="2"/>
+                <circle cx="17" cy="22" r="2"/>
+              </g>
+              <text x="55" y="33" font-family="Tajawal, Arial" font-size="26" font-weight="800" fill="url(#footerLogoGrad)">
+                بقالتي
+              </text>
+            </svg>
+          </div>
+          <p>متجر بقالة أونلاين. طلبك يصل على واتساب مع توصيل سريع وطرق دفع متعددة.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#" data-goto="products">المنتجات</a></li>
+            <li><a href="#" data-goto="cart">السلة</a></li>
+            <li><a href="#" data-goto="about">من نحن</a></li>
+            <li><a href="#" data-goto="contact">تواصل</a></li>
+            <li><a href="#" data-goto="faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">تواصل</h4>
+          <ul class="footer-links">
+            <li><a href="#" id="footer-whatsapp">واتساب</a></li>
+            <li>📞 0563314727</li>
+            <li>✉️ omarelaraby917@gmail.com</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">النشرة البريدية</h4>
+          <form id="newsletter-form" class="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="بريدك للإشعارات والعروض" required>
+            <button type="submit" class="btn btn-primary">اشترك</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="footer-year"></span> بقالتي. جميع الحقوق محفوظة. غيّر رقم الواتساب ورابط الدفع في <code>script.js</code></p>
+        <ul class="footer-legal">
+          <li><a href="#" data-goto="faq">الأسئلة الشائعة</a></li>
+          <li><a href="#">الشروط والأحكام</a></li>
+          <li><a href="#">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="edg.js"></script>
+</body>
+</html>
